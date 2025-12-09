@@ -1,0 +1,136 @@
+:root{
+  /* màu xanh dương chủ đạo */
+  --blue-1: #0a4aa0;   /* header gradient start */
+  --blue-2: #05345f;   /* header gradient end */
+  --panel-bg: rgba(220,235,255,0.04);
+  --panel-border: rgba(120,170,230,0.15);
+  --control-bg: #ffffff;
+  --control-border: #03406b;
+  --green1: #9ff89b;
+  --green2: #4fbf4e;
+  --text-dark: #002234;
+}
+
+/* reset */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  /* nền xanh dương mềm */
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,255,255,0.02), transparent 12%),
+    linear-gradient(180deg,var(--blue-1) 0%, var(--blue-2) 100%);
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.page{width:720px;position:relative}
+
+/* header */
+.hero{padding:18px 18px 6px;text-align:center;position:relative}
+.brand{
+  /* tăng size và chữ đậm */
+  font-size:48px;    /* <-- kích thước lớn cho SMARTNEWS */
+  font-weight:900;
+  letter-spacing:2px;
+  margin-bottom:6px;
+  color:#fff;
+  text-shadow:0 4px 12px rgba(0,0,0,0.6);
+}
+
+/* Ông muốn subtitle cùng cỡ chữ -> đặt giống brand */
+.subtitle{
+  font-size:48px;   /* <-- cùng kích thước với .brand */
+  margin-top:6px;
+  color:#dff6ff;
+  font-weight:800;
+  line-height:1;
+  letter-spacing:1px;
+  text-shadow:0 2px 8px rgba(0,0,0,0.55);
+}
+
+/* panels */
+.panel{
+  background: linear-gradient(180deg, var(--panel-bg), rgba(255,255,255,0.01));
+  border-radius:12px;
+  padding:14px;
+  margin-top:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.45);
+  border:2px solid var(--panel-border);
+}
+
+/* labels and inputs */
+.lbl{
+  display:inline-block;
+  font-weight:800;
+  color:var(--text-dark);
+  background: #eaf6ff;
+  border-radius:14px;
+  padding:6px 12px;
+  margin-top:8px;
+  box-shadow: inset 0 -2px rgba(0,0,0,0.04);
+}
+.inp{
+  display:block;
+  width:100%;
+  padding:10px 12px;
+  margin-top:8px;
+  border-radius:10px;
+  border:2px solid var(--control-border);
+  background:var(--control-bg);
+  color:var(--text-dark);
+  font-size:14px;
+  outline:none;
+  transition: box-shadow .12s, transform .08s;
+}
+.inp:focus{ box-shadow:0 6px 20px rgba(3,64,107,0.12); transform: translateY(-1px); }
+
+/* textarea size */
+.inp.large{min-height:120px;resize:vertical}
+
+/* 3D button (giữ xanh lá) */
+.actions{display:flex;justify-content:flex-end}
+.btn-3d{
+  background:linear-gradient(var(--green1),var(--green2));
+  border-radius:12px;padding:10px 18px;border:2px solid #2a8f2a;color:#022;font-weight:900;
+  box-shadow:0 6px 0 rgba(0,0,0,0.25), inset 0 -3px rgba(255,255,255,0.25);
+  cursor:pointer;margin-top:12px;
+}
+
+/* result */
+.result-title{
+  text-align:center;font-size:20px;letter-spacing:1px;color:#e8f8ff;margin-bottom:8px;
+  font-weight:800;
+}
+.result-box{
+  background: rgba(230,245,255,0.06);
+  padding:14px;border-radius:10px;border:3px dotted rgba(2,40,80,0.16);color:var(--text-dark);
+}
+
+/* score rows */
+.score-row{display:flex;align-items:center;margin:10px 6px}
+.score-name{width:150px;font-weight:800;color:var(--text-dark)}
+.score-bar-wrap{
+  flex:1;height:22px;background:#e9eef7;border-radius:6px;margin:0 10px;position:relative;overflow:hidden;
+  border-left:6px solid #000; /* như hình: thanh có phần đậm bên trái */
+}
+.score-bar{
+  height:100%;background:#000;border-right:6px solid rgba(255,255,255,0.06);transition:width .6s;
+}
+.score-percent{width:50px;text-align:right;font-weight:800;color:var(--text-dark)}
+
+/* prediction box */
+.prediction{margin-top:12px;display:flex;gap:12px;align-items:center}
+.pred-label{font-weight:800;color:var(--text-dark)}
+.pred-text{
+  flex:1;min-height:42px;background:#fff;border-radius:8px;padding:8px 12px;color:var(--text-dark);
+  border:2px dotted rgba(0,0,0,0.12);font-weight:700;
+}
+
+/* responsive */
+@media(max-width:760px){
+  .page{width:95%}
+  .brand,.subtitle{font-size:26px}
+  .subtitle{font-size:26px}
+}
